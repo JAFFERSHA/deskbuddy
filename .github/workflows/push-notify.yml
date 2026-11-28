@@ -1,33 +1,56 @@
-# Sends you a GitHub email for every push and every merge to main.
-# GitHub emails the person who triggered a workflow run when it finishes.
-# Turn on: github.com/settings/notifications → Actions → Email,
-# and UNTICK "Only notify for failed workflows".
+# Email alert for every push / commit / merge to main, and every Vercel deploy result.
+# Secrets (repo Settings → Secrets → Actions): ALERT_SMTP_HOST, ALERT_SMTP_USER, ALERT_SMTP_PASS, ALERT_TO
+# No third-party actions: mail is sent with curl over SMTPS.
 name: Push notify
-run-name: "${{ github.ref_name }}: ${{ github.event.head_commit.message || 'push' }}"
+run-name: "${{ github.event_name == 'deployment_status' && format('Deploy {0}: {1}', github.event.deployment_status.state, github.event.deployment.environment) || format('{0}: push', github.ref_name) }}"
 
 on:
   push:
     branches: ['**']
+  deployment_status:
 
 permissions: {}
 
 jobs:
-  notify:
+  email:
+    if: github.event_name == 'push' || contains(fromJSON('["success","failure","error"]'), github.event.deployment_status.state)
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Summary
+      - name: Send email
         env:
+          SMTP_HOST: ${{ secrets.ALERT_SMTP_HOST }}
+          SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          MAIL_TO: ${{ secrets.ALERT_TO }}
+          EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
-          PUSHER: ${{ github.actor }}
+          ACTOR: ${{ github.actor }}
           COMPARE: ${{ github.event.compare }}
           COMMITS: ${{ toJSON(github.event.commits) }}
+          DEP_STATE: ${{ github.event.deployment_status.state }}
+          DEP_ENV: ${{ github.event.deployment.environment }}
+          DEP_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+          DEP_REF: ${{ github.event.deployment.ref }}
+          DEP_SHA: ${{ github.event.deployment.sha }}
         run: |
+          if [ -z "$SMTP_PASS" ]; then echo "Alert secrets not set — skipping."; exit 0; fi
+          repo="${REPO#*/}"
+          if [ "$EVENT" = "push" ]; then
+            n=$(echo "$COMMITS" | jq length)
+            kind="Push"; [ "$BRANCH" = "main" ] && kind="Main updated (push/merge)"
+            subject="[$repo] $kind: $n commit(s) on $BRANCH by $ACTOR"
+            body="$kind to $BRANCH in $REPO by $ACTOR"$'\n\n'"$(echo "$COMMITS" | jq -r '.[] | "- \(.id[0:7]) \(.message | split("\n")[0]) (\(.author.name))"')"$'\n\n'"Changes: $COMPARE"
+          else
+            icon="✅"; [ "$DEP_STATE" != "success" ] && icon="❌"
+            subject="[$repo] $icon Vercel deploy $DEP_STATE ($DEP_ENV)"
+            body="Vercel deployment $DEP_STATE"$'\n'"Repo: $REPO"$'\n'"Environment: $DEP_ENV"$'\n'"Ref: $DEP_REF (${DEP_SHA:0:7})"$'\n'"URL: $DEP_URL"
+          fi
           {
-            echo "### Push to \`$BRANCH\` in $REPO by $PUSHER"
-            echo
-            echo "$COMMITS" | jq -r '.[] | "- \(.id[0:7]) \(.message | split("\n")[0]) — \(.author.name)"'
-            echo
-            echo "[Compare changes]($COMPARE)"
-          } >> "$GITHUB_STEP_SUMMARY"
+            printf 'From: GitHub Alerts <%s>\r\nTo: %s\r\nSubject: %s\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n' "$SMTP_USER" "$MAIL_TO" "$subject"
+            printf '%s\r\n' "$body"
+          } > mail.txt
+          curl -sS --ssl-reqd --url "smtps://$SMTP_HOST:465" --user "$SMTP_USER:$SMTP_PASS" \
+               --mail-from "$SMTP_USER" --mail-rcpt "$MAIL_TO" --upload-file mail.txt
+          echo "Sent: $subject"
