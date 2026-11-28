@@ -93,8 +93,10 @@
     if (saved.focus) s.focus = { work: Math.max(1, Math.min(180, Math.round(saved.focus.work) || 50)), rest: Math.max(1, Math.min(60, Math.round(saved.focus.rest) || 10)) };
     if (!(s.charmX >= 0 && s.charmX <= 1)) s.charmX = 0.82;
     if (typeof s.charmLen !== 'number') s.charmLen = -1;
-    if (root.DeskBuddy && s.charm !== 'none' && !root.DeskBuddy.CHARMS[s.charm]) s.charm = 'none';
-    if (!root.DeskBuddy || !root.DeskBuddy.CHARACTERS[s.character] || root.DeskBuddy.CHARACTERS[s.character].pro) {
+    // Own keys only, so ids like 'constructor' or '__proto__' never pass as a character or charm.
+    var own = function (map, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(map, k); };
+    if (root.DeskBuddy && s.charm !== 'none' && !own(root.DeskBuddy.CHARMS, s.charm)) s.charm = 'none';
+    if (!root.DeskBuddy || !own(root.DeskBuddy.CHARACTERS, s.character) || root.DeskBuddy.CHARACTERS[s.character].pro) {
       if (root.DeskBuddy) s.character = 'mika';
     }
     return s;

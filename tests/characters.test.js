@@ -54,6 +54,22 @@ test('DB.merge keeps new ids and drops unknown or pro ones', () => {
   for (const id of PRO) assert.strictEqual(DB.merge({ character: id }).character, 'mika');
 });
 
+test('DB.merge and svg ignore inherited keys like constructor and __proto__', () => {
+  const bad = ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf'];
+  for (const id of bad) {
+    assert.strictEqual(DB.merge({ character: id }).character, 'mika', id + ' should fall back to mika');
+    assert.strictEqual(DB.merge({ charm: id }).charm, 'none', id + ' should not pass as a charm');
+    assert.ok(svg(id).includes('aria-label="Mika"'), id + ' should draw Mika');
+  }
+  assert.strictEqual(DB.merge(JSON.parse('{"character":"__proto__"}')).character, 'mika');
+  assert.strictEqual(DB.merge({ character: 42 }).character, 'mika');
+});
+
+test('Stella wand star spins once on cheer, not forever', () => {
+  assert.ok(CSS.includes('.is-cheer .db-wand-star{animation:db-spin .8s linear 1}'));
+  assert.ok(!/db-wand-star\{[^}]*infinite/.test(CSS));
+});
+
 test('VS Code enum lists every free character', () => {
   const enumIds = require('../vscode/package.json').contributes.configuration.properties['deskbuddy.character'].enum;
   for (const id of OLD_FREE.concat(Object.keys(NEW))) assert.ok(enumIds.includes(id), id + ' missing from enum');

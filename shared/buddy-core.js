@@ -194,7 +194,7 @@
   }
 
   function svg(id) {
-    var key = CHARACTERS[id] ? id : 'mika', c = CHARACTERS[key];
+    var key = Object.prototype.hasOwnProperty.call(CHARACTERS, id) ? id : 'mika', c = CHARACTERS[key];
     var hand = c.hand || (c.kind === 'human' || c.kind === 'ninja' ? c.skin : (c.kind === 'cat' ? c.shoe : c.pants));
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" role="img" aria-label="' + c.name + '" class="db-c-' + key + '">';
     s += '<ellipse class="db-shadow" cx="60" cy="184" rx="30" ry="5" fill="#000" opacity=".22"/>';
@@ -427,7 +427,7 @@
     function start() { if (!running && !dead) { running = true; last = null; win.requestAnimationFrame(step); } }
     function kick(v) { if (calm) return; omega += v; start(); }
     function setCharm(id) {
-      if (!CHARMS[id]) id = 'evileye';
+      if (!Object.prototype.hasOwnProperty.call(CHARMS, id)) id = 'evileye';
       setMarkup(body, charmSvg(id));
       string.style.background = CHARMS[id].string;
     }
@@ -890,7 +890,7 @@
     '.is-idle .db-c-kaze .db-all{animation:db-lean 2s ease-in-out infinite alternate}',
     '@keyframes db-lean{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}',
     '.db-wand-star{transform-box:fill-box;transform-origin:center}',
-    '.is-cheer .db-wand-star{animation:db-spin .8s linear infinite}',
+    '.is-cheer .db-wand-star{animation:db-spin .8s linear 1}',
     '.is-idle .db-earpiece{animation:db-ear-blink 1.2s ease-in-out infinite alternate}',
     '@keyframes db-ear-blink{from{opacity:1}to{opacity:.4}}',
     '.db-clap-bar{transform-origin:16px 136px;transform:rotate(-15deg)}',
@@ -1117,7 +1117,7 @@
 
     var api = {
       el: stage,
-      setCharacter: function (id) { if (CHARACTERS[id]) { charId = id; if (!look) render(sprite, id); } },
+      setCharacter: function (id) { if (Object.prototype.hasOwnProperty.call(CHARACTERS, id)) { charId = id; if (!look) render(sprite, id); } },
       /* r: { id, kind, text, cheer, actions:[{id,label,primary}], timeout } */
       remind: async function (r) {
         if (current && opts.onAction) opts.onAction('timeout', current);
