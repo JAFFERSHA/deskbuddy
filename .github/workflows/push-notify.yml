@@ -1,0 +1,33 @@
+# Sends you a GitHub email for every push and every merge to main.
+# GitHub emails the person who triggered a workflow run when it finishes.
+# Turn on: github.com/settings/notifications → Actions → Email,
+# and UNTICK "Only notify for failed workflows".
+name: Push notify
+run-name: "${{ github.ref_name }}: ${{ github.event.head_commit.message || 'push' }}"
+
+on:
+  push:
+    branches: ['**']
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Summary
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          PUSHER: ${{ github.actor }}
+          COMPARE: ${{ github.event.compare }}
+          COMMITS: ${{ toJSON(github.event.commits) }}
+        run: |
+          {
+            echo "### Push to \`$BRANCH\` in $REPO by $PUSHER"
+            echo
+            echo "$COMMITS" | jq -r '.[] | "- \(.id[0:7]) \(.message | split("\n")[0]) — \(.author.name)"'
+            echo
+            echo "[Compare changes]($COMPARE)"
+          } >> "$GITHUB_STEP_SUMMARY"
