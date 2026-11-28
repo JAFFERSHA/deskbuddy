@@ -5,7 +5,8 @@ const path = require('path');
 require('./ui/engine.js');   // defines globalThis.DBEngine (shared reminder logic)
 require('./ui/defaults.js'); // defines globalThis.DB (shared with the browser extension)
 
-const CHARACTERS = [['mika', 'Mika'], ['arjun', 'Arjun'], ['zoe', 'Zoe']];
+const CHARACTERS = [['mika', 'Mika'], ['arjun', 'Arjun'], ['zoe', 'Zoe'], ['capy', 'Capy'], ['axo', 'Axo'], ['boo', 'Boo'], ['boba', 'Boba'], ['ducky', 'Ducky'],
+  ['dash', 'Dash'], ['kaze', 'Kaze'], ['stella', 'Stella'], ['rio', 'Rio'], ['reel', 'Reel']];
 const CHARMS = [['none', 'None'], ['evileye', 'Evil eye'], ['lemon', 'Lemon & chilli'], ['mask', 'Drishti mask'], ['hamsa', 'Hamsa hand'], ['webby', 'Webby the spider']];
 
 let overlay = null, settingsWin = null, tray = null;

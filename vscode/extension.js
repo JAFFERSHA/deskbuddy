@@ -9,7 +9,7 @@ const REMINDERS = {
   eyes:    { title: 'Eye rest', text: 'Eye rest: look at something far away for 20 seconds.', done: 'Done', cheer: 'Your eyes say thanks!' },
   custom:  { title: 'Custom',   text: 'Your own reminder goes here.', done: 'Done', cheer: 'Great!' }
 };
-const FREE = ['mika', 'arjun', 'zoe', 'capy', 'axo', 'boo', 'boba', 'ducky'];
+const FREE = ['mika', 'arjun', 'zoe', 'capy', 'axo', 'boo', 'boba', 'ducky', 'dash', 'kaze', 'stella', 'rio', 'reel'];
 const PRO = ['Bolt', 'Mochi', 'Nova', 'Kage'];
 const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/;
 

@@ -195,7 +195,7 @@ body[data-view="mac"] [data-os="mac"],body[data-view="win"] [data-os="win"]{disp
   }
   function renderMenu() {
     chips('m-rem', Object.keys(REM).map(function (k) { return [k, REM[k][0]]; }), undefined, remind);
-    chips('m-char', [['mika', 'Mika'], ['arjun', 'Arjun'], ['zoe', 'Zoe']], state.character, function (id) { state.character = id; stage.setCharacter(id); stage.poke(); renderMenu(); });
+    chips('m-char', [['mika', 'Mika'], ['arjun', 'Arjun'], ['zoe', 'Zoe'], ['dash', 'Dash'], ['kaze', 'Kaze'], ['stella', 'Stella'], ['rio', 'Rio'], ['reel', 'Reel']], state.character, function (id) { state.character = id; stage.setCharacter(id); stage.poke(); renderMenu(); });
     chips('m-charm', [['none', 'None']].concat(Object.keys(DeskBuddy.CHARMS).map(function (k) { return [k, DeskBuddy.CHARMS[k].name]; })), state.charm, function (id) { state.charm = id; build(); renderMenu(); });
   }
   function setView(v) {
