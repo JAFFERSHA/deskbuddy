@@ -16,7 +16,12 @@
     boo:   { name: 'Boo',   pro: false, kind: 'ghost', skin: '#f1f3ff', hair: '#b8c0e8', hairStyle: 'none', top: '#dfe4fb', pants: '#dfe4fb', shoe: '#dfe4fb', acc: 'none', accColor: '#ff8fb0', hand: '#dfe4fb' },
     boba:  { name: 'Boba',  pro: false, kind: 'boba',  skin: '#f1d9bf', hair: '#3b2a20', hairStyle: 'none', top: '#ff8fb0', pants: '#3a3f5a', shoe: '#ffffff', acc: 'none', accColor: '#ff6b9a', hand: '#f1d9bf' },
     ducky: { name: 'Ducky', pro: false, kind: 'duck',  skin: '#ffd23f', hair: '#ffb100', hairStyle: 'none', top: '#4f8df7', pants: '#ff9a1f', shoe: '#ff9a1f', acc: 'none', accColor: '#ff7a00', hand: '#ffd23f' },
-    kage:  { name: 'Kage',  pro: true,  kind: 'ninja', skin: '#e8b98f', hair: '#16181f', hairStyle: 'none',  top: '#23262f', pants: '#16181f', shoe: '#3a3f4a', acc: 'none', accColor: '#e5484d' }
+    kage:  { name: 'Kage',  pro: true,  kind: 'ninja', skin: '#e8b98f', hair: '#16181f', hairStyle: 'none',  top: '#23262f', pants: '#16181f', shoe: '#3a3f4a', acc: 'none', accColor: '#e5484d' },
+    dash:   { name: 'Dash',   pro: false, kind: 'human', skin: '#e9b48a', hair: '#14a3a0', hairStyle: 'none',  top: '#14a3a0', pants: '#0d4f4e', shoe: '#ff7a2f', acc: 'mask',    accColor: '#ff7a2f', outfit: 'sash',     prop: 'cord' },
+    kaze:   { name: 'Kaze',   pro: false, kind: 'ninja', skin: '#f3cfae', hair: '#2b2f45', hairStyle: 'none',  top: '#2b2f45', pants: '#1d2033', shoe: '#2b2f45', acc: 'none',    accColor: '#e63946' },
+    stella: { name: 'Stella', pro: false, kind: 'human', skin: '#fde0c8', hair: '#ff8cc6', hairStyle: 'long',  top: '#ffffff', pants: '#b69cff', shoe: '#ffd166', acc: 'wand',    accColor: '#ffd166', outfit: 'cape',     prop: 'wand' },
+    rio:    { name: 'Rio',    pro: false, kind: 'human', skin: '#d8a47f', hair: '#2e86de', hairStyle: 'short', top: '#f5f6fa', pants: '#1e2a4a', shoe: '#ff9f1c', acc: 'headset', accColor: '#5ee6ff', outfit: 'plugsuit' },
+    reel:   { name: 'Reel',   pro: false, kind: 'human', skin: '#c68863', hair: '#2b1d14', hairStyle: 'short', top: '#1c1c24', pants: '#1c1c24', shoe: '#f2b632', acc: 'shades',  accColor: '#111318', outfit: 'tux',      prop: 'clapboard' }
   };
 
   function head(c) {
@@ -105,7 +110,8 @@
       return s;
     }
     // human + ninja share a base
-    if (c.hairStyle === 'long') s += '<rect x="29" y="24" width="62" height="66" rx="24" fill="' + c.hair + '"/>';
+    if (c.acc === 'wand') s += '<circle cx="30" cy="30" r="10" fill="' + c.hair + '"/><circle cx="90" cy="30" r="10" fill="' + c.hair + '"/>';
+    if (c.hairStyle === 'long') s +='<rect x="29" y="24" width="62" height="66" rx="24" fill="' + c.hair + '"/>';
     s += '<circle cx="33" cy="49" r="5" fill="' + c.skin + '"/><circle cx="87" cy="49" r="5" fill="' + c.skin + '"/>';
     s += '<circle cx="60" cy="46" r="28" fill="' + c.skin + '"/>';
     if (c.kind === 'ninja') {
@@ -116,10 +122,21 @@
       s += '<ellipse class="db-eye" cx="50" cy="46" rx="3.2" ry="3.6" fill="#16181f"/><ellipse class="db-eye" cx="70" cy="46" rx="3.2" ry="3.6" fill="#16181f"/>';
       return s;
     }
+    if (c.acc === 'headset') s += '<path d="M44 22 L48 8 L54 19 Z M54 19 L60 5 L66 19 Z M66 19 L72 8 L76 22 Z" fill="' + c.hair + '"/>';
     if (c.hairStyle === 'short') s += '<path d="M32 46 Q30 16 60 17 Q90 16 88 46 Q84 31 60 31 Q36 31 32 46 Z" fill="' + c.hair + '"/>';
     if (c.hairStyle === 'long') s += '<path d="M32 50 Q28 16 60 17 Q92 16 88 50 Q82 30 62 30 Q50 40 32 50 Z" fill="' + c.hair + '"/>';
-    s += '<ellipse class="db-eye" cx="50" cy="48" rx="3.2" ry="4.2" fill="#22252e"/><ellipse class="db-eye" cx="70" cy="48" rx="3.2" ry="4.2" fill="#22252e"/>';
-    s += '<circle cx="43" cy="57" r="4" fill="#ff8f8f" opacity=".45"/><circle cx="77" cy="57" r="4" fill="#ff8f8f" opacity=".45"/>';
+    if (c.acc === 'shades') s += '<path d="M42 26 Q44 8 62 10 Q74 12 70 20 Q64 14 56 18 Q50 22 52 30 Q44 32 42 26 Z" fill="' + c.hair + '"/>';
+    if (c.acc === 'mask') {
+      // Full-head mask with a goggle strap and two big lenses (the lenses blink like eyes).
+      s += '<circle cx="33" cy="49" r="5" fill="' + c.top + '"/><circle cx="87" cy="49" r="5" fill="' + c.top + '"/>';
+      s += '<circle cx="60" cy="46" r="28" fill="' + c.top + '"/>';
+      s += '<rect x="30" y="38" width="60" height="6" rx="3" fill="' + c.accColor + '"/>';
+      s += '<path class="db-eye" d="M56 39 Q44 35 42 44 Q42 51 49 52 Q55 52 56 46 Z" fill="#ffffff" stroke="#0d4f4e" stroke-width="2" stroke-linejoin="round"/>';
+      s += '<path class="db-eye" d="M64 39 Q76 35 78 44 Q78 51 71 52 Q65 52 64 46 Z" fill="#ffffff" stroke="#0d4f4e" stroke-width="2" stroke-linejoin="round"/>';
+    } else {
+      s += '<ellipse class="db-eye" cx="50" cy="48" rx="3.2" ry="4.2" fill="#22252e"/><ellipse class="db-eye" cx="70" cy="48" rx="3.2" ry="4.2" fill="#22252e"/>';
+      s += '<circle cx="43" cy="57" r="4" fill="#ff8f8f" opacity=".45"/><circle cx="77" cy="57" r="4" fill="#ff8f8f" opacity=".45"/>';
+    }
     s += '<path class="db-smile" d="M53 60 Q60 67 67 60" stroke="#22252e" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     s += '<g class="db-mouth-open"><path d="M52 59 Q60 74 68 59 Z" fill="#5b1f2a"/><path d="M55 66 Q60 70 65 66 Q60 63 55 66 Z" fill="#ff7a8a"/></g>';
     if (c.acc === 'beanie') {
@@ -132,13 +149,54 @@
       s += '<rect x="62" y="41" width="17" height="14" rx="5" fill="rgba(255,255,255,.25)" stroke="' + c.accColor + '" stroke-width="2.4"/>';
       s += '<path d="M58 47 L62 47" stroke="' + c.accColor + '" stroke-width="2.4"/>';
     }
+    if (c.acc === 'shades') {
+      s += '<rect x="41" y="42" width="17" height="11" rx="5" fill="' + c.accColor + '"/><rect x="62" y="42" width="17" height="11" rx="5" fill="' + c.accColor + '"/>';
+      s += '<path d="M58 46 L62 46" stroke="' + c.accColor + '" stroke-width="2.4"/>';
+      s += '<path d="M44 45 L49 45 M65 45 L70 45" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>';
+    }
+    if (c.acc === 'wand') s += star(78, 24, 4, c.accColor);
+    if (c.acc === 'headset') {
+      s += '<path d="M33 44 A27 27 0 0 1 87 44" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      s += '<path d="M85 54 Q82 62 74 63" stroke="#1e2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="73" cy="63" r="2" fill="#1e2a4a"/>';
+      s += '<circle class="db-earpiece" cx="87" cy="49" r="5" fill="' + c.accColor + '" stroke="#1e2a4a" stroke-width="1.5"/>';
+    }
     return s;
   }
 
+  // Costume details drawn over the torso.
+  function outfit(c) {
+    if (c.outfit === 'sash') return '<path d="M43 80 L77 132" stroke="' + c.accColor + '" stroke-width="8"/>';
+    if (c.outfit === 'cape') return '<path d="M37 86 Q37 75 50 75 H70 Q83 75 83 86 Q72 98 60 91 Q48 98 37 86 Z" fill="#b69cff"/>';
+    if (c.outfit === 'plugsuit') {
+      return '<ellipse cx="40" cy="80" rx="8" ry="5" fill="#ff9f1c"/><ellipse cx="80" cy="80" rx="8" ry="5" fill="#ff9f1c"/>' +
+        '<rect x="51" y="88" width="18" height="12" rx="3" fill="#1e2a4a"/><circle cx="60" cy="94" r="2" fill="#5ee6ff"/>';
+    }
+    if (c.outfit === 'tux') {
+      return '<path d="M51 76 H69 L60 96 Z" fill="#ffffff"/>' +
+        '<path d="M60 81 L53 77 L53 85 Z M60 81 L67 77 L67 85 Z" fill="#f2b632"/><circle cx="60" cy="81" r="1.8" fill="#c9961a"/>';
+    }
+    return '';
+  }
+
+  // Something held in the free (left) hand. Drawn inside the arm so it moves with it; points up when the arm is raised.
+  function prop(c) {
+    if (c.prop === 'cord') {
+      return '<path d="M33 130 V160" stroke="' + c.accColor + '" stroke-width="2"/>' +
+        '<path d="M33 160 V167 M33 160 L28 166 M33 160 L38 166" stroke="#8a93a6" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    }
+    if (c.prop === 'wand') return '<path d="M33 128 L30 146" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><g class="db-wand-star">' + star(29.5, 150, 7, '#ffd166') + '</g>';
+    if (c.prop === 'clapboard') {
+      return '<path d="M33 128 L28 136" stroke="#22252e" stroke-width="3" stroke-linecap="round"/>' +
+        '<rect x="16" y="136" width="18" height="14" rx="1.5" fill="#22252e"/><path d="M19 141 H31 M19 145 H27" stroke="#5a5f6e" stroke-width="1.2"/>' +
+        '<g class="db-clap-bar"><rect x="16" y="131" width="18" height="5" fill="#ffffff"/><path d="M19 131 L22 131 L20 136 L17 136 Z M25 131 L28 131 L26 136 L23 136 Z M31 131 L34 131 L32 136 L29 136 Z" fill="#111318"/></g>';
+    }
+    return '';
+  }
+
   function svg(id) {
-    var c = CHARACTERS[id] || CHARACTERS.mika;
+    var key = Object.prototype.hasOwnProperty.call(CHARACTERS, id) ? id : 'mika', c = CHARACTERS[key];
     var hand = c.hand || (c.kind === 'human' || c.kind === 'ninja' ? c.skin : (c.kind === 'cat' ? c.shoe : c.pants));
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" role="img" aria-label="' + c.name + '">';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" role="img" aria-label="' + c.name + '" class="db-c-' + key + '">';
     s += '<ellipse class="db-shadow" cx="60" cy="184" rx="30" ry="5" fill="#000" opacity=".22"/>';
     s += '<g class="db-all">';
     if (c.kind === 'cat') s += '<path class="db-tail" d="M80 126 Q108 124 104 96" stroke="' + c.hair + '" stroke-width="9" fill="none" stroke-linecap="round"/>';
@@ -149,7 +207,7 @@
       s += '<g class="db-leg db-leg-l"><rect x="45" y="124" width="13" height="50" rx="6.5" fill="' + c.pants + '"/><rect x="40" y="170" width="22" height="13" rx="6.5" fill="' + c.shoe + '"/></g>';
       s += '<g class="db-leg db-leg-r"><rect x="62" y="124" width="13" height="50" rx="6.5" fill="' + c.pants + '"/><rect x="58" y="170" width="22" height="13" rx="6.5" fill="' + c.shoe + '"/></g>';
     }
-    s += '<g class="db-arm db-arm-l"><rect x="27" y="82" width="12" height="42" rx="6" fill="' + c.top + '"/><circle cx="33" cy="126" r="6.5" fill="' + hand + '"/></g>';
+    s += '<g class="db-arm db-arm-l"><rect x="27" y="82" width="12" height="42" rx="6" fill="' + c.top + '"/>' + prop(c) + '<circle cx="33" cy="126" r="6.5" fill="' + hand + '"/></g>';
     if (c.kind === 'ghost') s += '<path d="M37 90 Q37 76 52 76 H68 Q83 76 83 90 V172 Q76 182 68.5 172 Q61 182 53.5 172 Q46 182 40 172 Q37 176 37 172 Z" fill="' + c.top + '" stroke="' + c.hair + '" stroke-width="2"/>';
     else s += '<rect x="37" y="76" width="46" height="60" rx="15" fill="' + c.top + '"/>';
     if (c.belly) s += '<ellipse cx="60" cy="110" rx="14" ry="18" fill="' + c.belly + '"/>';
@@ -159,6 +217,7 @@
     if (c.kind === 'astro') s += '<rect x="48" y="90" width="24" height="14" rx="4" fill="' + c.hair + '"/><circle cx="54" cy="97" r="2.5" fill="' + c.accColor + '"/><circle cx="62" cy="97" r="2.5" fill="#5ee6ff"/>';
     if (c.kind === 'cat') s += '<ellipse cx="60" cy="110" rx="14" ry="18" fill="' + c.shoe + '"/>';
     if (c.kind === 'ninja') s += '<rect x="37" y="116" width="46" height="7" fill="' + c.accColor + '"/>';
+    s += outfit(c);
     s += '<g class="db-head">' + head(c) + '</g>';
     s += '<g class="db-arm db-arm-r"><rect x="81" y="82" width="12" height="42" rx="6" fill="' + c.top + '"/>';
     s += '<g class="db-bottle"><rect x="60" y="119" width="26" height="13" rx="4" fill="#7fd3ff"/><rect x="66" y="119" width="14" height="13" fill="#fff" opacity=".35"/><rect x="55" y="121.5" width="6" height="8" rx="2" fill="#2a7fd6"/></g>';
@@ -368,7 +427,7 @@
     function start() { if (!running && !dead) { running = true; last = null; win.requestAnimationFrame(step); } }
     function kick(v) { if (calm) return; omega += v; start(); }
     function setCharm(id) {
-      if (!CHARMS[id]) id = 'evileye';
+      if (!Object.prototype.hasOwnProperty.call(CHARMS, id)) id = 'evileye';
       setMarkup(body, charmSvg(id));
       string.style.background = CHARMS[id].string;
     }
@@ -825,6 +884,18 @@
     '.is-cheer .db-arm-r{transform:rotate(-150deg)}.is-cheer .db-arm-l{transform:rotate(150deg)}',
     '.is-cheer .db-shadow{animation:db-shadow .42s ease-out infinite alternate}',
     '.db-shadow{transform-box:fill-box;transform-origin:center}',
+    // Signature moves of the newer buddies.
+    '.is-cheer .db-c-dash .db-all{animation:db-dash-hop .25s ease-out 4 alternate}',
+    '@keyframes db-dash-hop{from{transform:translateY(0)}to{transform:translateY(-10px)}}',
+    '.is-idle .db-c-kaze .db-all{animation:db-lean 2s ease-in-out infinite alternate}',
+    '@keyframes db-lean{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}',
+    '.db-wand-star{transform-box:fill-box;transform-origin:center}',
+    '.is-cheer .db-wand-star{animation:db-spin .8s linear 1}',
+    '.is-idle .db-earpiece{animation:db-ear-blink 1.2s ease-in-out infinite alternate}',
+    '@keyframes db-ear-blink{from{opacity:1}to{opacity:.4}}',
+    '.db-clap-bar{transform-origin:16px 136px;transform:rotate(-15deg)}',
+    '.is-cheer .db-clap-bar{animation:db-clap .3s ease-in 4 alternate}',
+    '@keyframes db-clap{from{transform:rotate(-15deg)}to{transform:rotate(0)}}',
     '@keyframes db-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}',
     '@keyframes db-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}',
     '@keyframes db-swing-a{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}',
@@ -1046,7 +1117,7 @@
 
     var api = {
       el: stage,
-      setCharacter: function (id) { if (CHARACTERS[id]) { charId = id; if (!look) render(sprite, id); } },
+      setCharacter: function (id) { if (Object.prototype.hasOwnProperty.call(CHARACTERS, id)) { charId = id; if (!look) render(sprite, id); } },
       /* r: { id, kind, text, cheer, actions:[{id,label,primary}], timeout } */
       remind: async function (r) {
         if (current && opts.onAction) opts.onAction('timeout', current);
